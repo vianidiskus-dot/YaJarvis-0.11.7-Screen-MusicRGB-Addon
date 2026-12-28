@@ -1,31 +1,52 @@
-# YaJarvis 0.11.7 + Lite 2 Music RGB + Screen Editor
+# YaJarvis 0.11.7 · Lite 2 screen editor and button API
 
-This source tree is based on the attached YaJarvis 0.11.7 sources. The version in
-`jarvis/Cargo.toml` remains `0.11.7`.
+Этот пакет содержит исходники YaJarvis 0.11.7 с доработками экрана и плагинного API для Яндекс Станции Lite 2. Версия ядра не повышалась.
 
-## Included changes
+## Что изменено
 
-- Lite 2 screen editor with one physical-channel map shared by the UI and Rust runtime (`config/lite2-segment-map.json`).
-- Per-frame duration support (`frame_durations_ms`, 17–1000 ms); legacy FPS and fixed-duration animation files remain readable.
-- Loading an existing system event edits that event in place. Lite 2 events are persisted separately in `lite2-display-animations`; old common display events are copied forward on first access, without deleting their originals.
-- Plugin screen API protected by `permissions: ["display"]`; Lua exposes `jarvis.display.play/show/stop`, Rust API v2 exposes `display.*` requests.
-- Lite 2 Plum RGB ring music output using the verified three RGB ring groups, with ownership/handoff checks that avoid clock and mute LEDs.
+### Единый редактор экрана Lite 2
 
-## Checks performed
+- Единственная точка входа — `ScreenEditorLite2` в разделе подсветки/экрана.
+- В одном редакторе есть вкладки режимов, мордочек, API, собственных цифр и **«Системные анимации»**.
+- Вкладка «Системные анимации» использует восстановленный исходный компонент `DisplayAnimationLite2.svelte`; это содержимое вкладки единого редактора, а не отдельная страница или второй пункт меню.
+- Обычный `DisplayAnimation.svelte` остаётся для других моделей и не подменяет Lite 2 редактор.
+- Переключение вкладок сохраняет смонтированное состояние обоих редакторных разделов, чтобы не терять несохранённые правки.
 
-- `displayLite2.test.js`: 6/6 tests passed with Node.
-- `config/lite2-segment-map.json`: parsed successfully.
-- `git diff --check`: clean; no patch reject/original files or merge-conflict markers remain.
-- Rust unit tests and Svelte/Vite production build were not run in this environment (Cargo/Rust are unavailable; local Node is 22.16.0 while this project requires `^22.17.0 || >=24`).
+### Кадры и мордочки
 
-## ARM64 build in WSL
+- У каждого кадра отдельно задаются длительность кадра и перехода к следующему кадру.
+- Значение перехода `0` отключает плавное смешивание для этой пары кадров.
+- Старые конфигурации без `transition_durations_ms` остаются читаемыми.
+- Можно создавать, рисовать, переименовывать, сохранять и удалять до 64 пользовательских мордочек.
+- Пользовательские мордочки и их тайминги сохраняются в `lite2-screen.json` и переключаются центральной кнопкой после встроенных вариантов.
 
-Use Node.js 22.17+ or 24+, plus the Rust toolchain and the target:
+### API-режим кнопок
 
-```bash
-npm ci
-rustup target add aarch64-unknown-linux-musl
-bash scripts/rs-build.sh
-```
+- `API` добавлен в список режимов экрана.
+- Включение без удерживаний: выключить микрофон, кнопками `+`/`−` выбрать `API`, включить микрофон. Режим стартует при выходе из редактора.
+- Выход без удерживаний: выключить микрофон, выбрать другой режим, включить микрофон.
+- Состояние API-режима временное и не сохраняется между перезагрузками.
+- В редакторе задаётся реакция экрана для 9 сочетаний: `volume_up`, `volume_down`, `center` × `tap`, `double_tap`, `hold`.
+- Реакция запускается с первого кадра в момент жеста.
+- Реакции одноразовые по умолчанию: по истечении суммарной длительности кадров экран становится пустым, включая анимацию из одного кадра.
+- Одно-кадровая одноразовая реакция удерживает обновление экрана до конца своей длительности, затем гаснет и прекращает частую перерисовку.
+- Для каждой реакции добавлен переключатель `В цикле`; при включении клип повторяется до следующего жеста.
+- Главная заставка API настраивается там же: пользовательский текст до четырёх знаков (по умолчанию `API`) либо зацикленная анимация.
+- В списке разделов единого редактора экранов отдельная кнопка редактора системных анимаций называется `Системные анимации`.
+- Кнопка микрофона не публикуется плагинам и не управляется ими. В API-режиме кнопки громкости используются как источники жестов; ядро возвращает исходную громкость, если прошивка успела её изменить.
 
-The script builds the panel and the ARM64 Rust binary at `build/jarvis-arm64`.
+### Rust-плагины: кнопки, дисплей и кольцо
+
+- Rust-плагины с `permissions: ["buttons"]` получают `buttons.mode` и `buttons.gesture` только в активном API-режиме.
+- Уже существующий `display.show` поддерживает сегментный экран Lite 2 (36 физических значений) и получает приоритет над настраиваемой реакцией API-кнопки.
+- Добавлены `ring.show` и `ring.stop` для трёх RGB-зон Lite 2. Оверрайд плагина перекрывает штатные эффекты кольца и автоматически завершается по таймеру либо по `ring.stop`.
+- Для управления и кнопками, и экраном/кольцом Rust-плагину нужны `api: 2`, `permissions: ["buttons", "display"]`.
+- Полная спецификация, форматы JSON и Rust-пример: `docs/plugins/button-api.md`.
+
+## Проверки
+
+- Добавлены Rust-тесты конечной длительности одноразового клипа, циклического повтора и API-заставки (текст/анимация).
+- Добавлен JS-тест отображения настраиваемой четырёхразрядной надписи.
+- В архиве сохранены тесты `screenModes.test.js` и `displayLite2.test.js`.
+- Проверено статически, что единственная точка входа Lite 2 содержит вкладку `clips` / «Системные анимации», импортирует `DisplayAnimationLite2.svelte` и не выводит отдельную вторую страницу.
+- Полная Rust-сборка, production Svelte/Vite build и тестирование на физической Lite 2 не заявляются как выполненные в этой среде.
