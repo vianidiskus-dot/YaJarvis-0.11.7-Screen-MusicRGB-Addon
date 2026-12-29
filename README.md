@@ -8,7 +8,8 @@
   <a href="https://github.com/newfpv/YaJarvis/releases/latest/download/JarvisSetup-windows-amd64.exe"><img src="docs/readme/btn-download.png" height="44" alt="Скачать JarvisSetup.exe"></a>&nbsp;&nbsp;
   <a href="https://docs.neewfpv.com/yajarvis/"><img src="docs/readme/btn-wiki.png" height="44" alt="Открыть Вики"></a>&nbsp;&nbsp;
   <a href="https://t.me/+xAN2r1SymYY5NTli"><img src="docs/readme/btn-tg-channel.png" height="44" alt="Telegram-канал"></a>&nbsp;&nbsp;
-  <a href="https://t.me/+G8Ob8LbysApmZDdi"><img src="docs/readme/btn-tg-chat.png" height="44" alt="Поддержка 24/7"></a>
+  <a href="https://t.me/+G8Ob8LbysApmZDdi"><img src="docs/readme/btn-tg-chat.png" height="44" alt="Поддержка 24/7"></a>&nbsp;&nbsp;
+  <a href="https://www.donationalerts.com/r/newfpv"><img src="docs/readme/btn-donate.png" height="44" alt="Поддержать проект"></a>
 </p>
 
 <br>
@@ -93,7 +94,8 @@ curl -fsSL https://github.com/newfpv/YaJarvis/releases/latest/download/install.s
   <a href="https://docs.neewfpv.com/yajarvis/"><img src="docs/readme/btn-wiki.png" height="44" alt="Открыть Вики"></a>&nbsp;&nbsp;
   <a href="https://t.me/+xAN2r1SymYY5NTli"><img src="docs/readme/btn-tg-channel.png" height="44" alt="Telegram-канал"></a>&nbsp;&nbsp;
   <a href="https://t.me/+G8Ob8LbysApmZDdi"><img src="docs/readme/btn-tg-chat.png" height="44" alt="Поддержка 24/7"></a>&nbsp;&nbsp;
-  <a href="https://github.com/newfpv/YaJarvis/issues"><img src="docs/readme/btn-issues.png" height="44" alt="GitHub Issues"></a>
+  <a href="https://github.com/newfpv/YaJarvis/issues"><img src="docs/readme/btn-issues.png" height="44" alt="GitHub Issues"></a>&nbsp;&nbsp;
+  <a href="https://www.donationalerts.com/r/newfpv"><img src="docs/readme/btn-donate.png" height="44" alt="Поддержать проект"></a>
 </p>
 
 <br>
@@ -114,16 +116,7 @@ curl -fsSL https://github.com/newfpv/YaJarvis/releases/latest/download/install.s
 
 <p align="center">
   <sub>
-    <a href="CREDITS.md">Авторы и благодарности</a> · <a href="THIRD_PARTY.md">THIRD_PARTY</a> · <a href="LICENSES">LICENSES</a> · <a href="LICENSE">MIT License</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="https://docs.neewfpv.com/llms.txt">llms.txt</a><br>
+    <a href="CREDITS.md">Авторы и благодарности</a> · <a href="https://www.donationalerts.com/r/newfpv">Поддержать проект</a> · <a href="THIRD_PARTY.md">THIRD_PARTY</a> · <a href="LICENSES">LICENSES</a> · <a href="LICENSE">MIT License</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="https://docs.neewfpv.com/llms.txt">llms.txt</a><br>
     Независимый open-source проект сообщества · не является официальным продуктом Яндекса и AI-провайдеров
   </sub>
 </p>
-
-
-### API-реакции Lite 2
-
-- Реакции API-кнопок теперь одноразовые по умолчанию; после последнего кадра сегментный экран очищается. Переключатель `В цикле` включается отдельно для каждого жеста.
-- Главная заставка API редактируется в той же вкладке: настраиваемый текст до четырёх знаков или своя циклическая анимация.
-- Редактор системных анимаций доступен кнопкой `Системные анимации` в списке разделов единого редактора экрана.
-
-- Реакции API-кнопок одноразовые по умолчанию; одно-кадровые клипы гарантированно гаснут по истечении длительности. Переключатель `В цикле` включает повтор.
